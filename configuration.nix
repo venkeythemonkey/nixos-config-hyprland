@@ -80,6 +80,9 @@
   # Enable Fish as the login shell for the user.
   programs.fish.enable = true;
 
+  # Support trusted third-party Linux binaries not packaged for NixOS.
+  programs.nix-ld.enable = true;
+
   # Validate and restow the Fish dotfiles during user activation.
   system.userActivationScripts.stowFishDotfiles.text =
     let
