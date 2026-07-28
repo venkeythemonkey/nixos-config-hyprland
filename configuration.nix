@@ -160,6 +160,15 @@
     fileSystems = [ "/" ];
   };
 
+  # Provide a small compressed swap device in RAM.
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 25;
+    memoryMax = 4 * 1024 * 1024 * 1024;
+    priority = 100;
+  };
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
