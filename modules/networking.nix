@@ -5,5 +5,7 @@
     firewall.allowedTCPPorts = [ 22 ];
   };
 
+  programs.nm-applet.enable = true;
+
   services.openssh.enable = true;
 }

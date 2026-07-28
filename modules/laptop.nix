@@ -1,5 +1,6 @@
 {
   hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
 
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";
