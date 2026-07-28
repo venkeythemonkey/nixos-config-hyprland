@@ -7,6 +7,7 @@
     ../../modules/containers.nix
     ../../modules/core.nix
     ../../modules/dotfiles.nix
+    ../../modules/laptop.nix
     ../../modules/networking.nix
     ../../modules/storage.nix
   ];
