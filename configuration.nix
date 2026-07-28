@@ -122,6 +122,16 @@
      fastfetch
      bubblewrap
      stow
+     jq
+     btop
+     fzf
+     ripgrep
+     tree
+     which
+     file
+     curl
+     wget
+     unzip
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
