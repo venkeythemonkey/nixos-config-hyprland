@@ -1,6 +1,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/audio.nix
     ../../modules/boot.nix
     ../../modules/compatibility.nix
     ../../modules/core.nix
