@@ -4,6 +4,7 @@
     ../../modules/audio.nix
     ../../modules/boot.nix
     ../../modules/compatibility.nix
+    ../../modules/containers.nix
     ../../modules/core.nix
     ../../modules/dotfiles.nix
     ../../modules/networking.nix
