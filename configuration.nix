@@ -65,6 +65,9 @@
   # Enable the modern Nix command and flakes.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Install the nh command-line helper for NixOS.
+  programs.nh.enable = true;
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
