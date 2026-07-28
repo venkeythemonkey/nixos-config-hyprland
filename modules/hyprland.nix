@@ -12,6 +12,11 @@
   programs.hyprlock.enable = true;
   services.hypridle.enable = true;
 
+  systemd.packages = [ pkgs.hyprpolkitagent ];
+  systemd.user.services.hyprpolkitagent.wantedBy = [
+    "graphical-session.target"
+  ];
+
   environment.systemPackages = with pkgs; [
     brightnessctl
     hyprpolkitagent
