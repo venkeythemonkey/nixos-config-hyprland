@@ -8,6 +8,7 @@ let
     "fish"
     "hypr"
     "kitty"
+    "waybar"
   ];
 in
 {
@@ -16,13 +17,13 @@ in
     if [ "''${USER:-}" = "venkatesh" ]; then
       if ${pkgs.stow}/bin/stow \
         --simulate \
-        --restow \
+        --stow \
         --dir="${dotfilesDirectory}" \
         --target="${dotfilesTarget}" \
         ${toString stowPackages}
       then
         if ! ${pkgs.stow}/bin/stow \
-          --restow \
+          --stow \
           --dir="${dotfilesDirectory}" \
           --target="${dotfilesTarget}" \
           ${toString stowPackages}
