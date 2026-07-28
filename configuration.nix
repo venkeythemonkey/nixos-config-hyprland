@@ -70,6 +70,11 @@
   programs.nh.enable = true;
   programs.nh.flake =
     "${config.users.users.venkatesh.home}/nixos-config-hyprland";
+  programs.nh.clean = {
+    enable = true;
+    dates = "weekly";
+    extraArgs = "--keep 3 --keep-since 7d";
+  };
 
   # Enable Fish as the login shell for the user.
   programs.fish.enable = true;
