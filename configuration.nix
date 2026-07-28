@@ -56,6 +56,7 @@
     isNormalUser = true;
     description = "Venkatesh S";
     extraGroups = [ "networkmanager" "wheel" ];
+    shell = pkgs.fish;
     packages = with pkgs; [];
   };
 
@@ -67,6 +68,9 @@
 
   # Install the nh command-line helper for NixOS.
   programs.nh.enable = true;
+
+  # Enable Fish as the login shell for the user.
+  programs.fish.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
