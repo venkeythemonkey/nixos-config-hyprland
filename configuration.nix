@@ -68,6 +68,8 @@
 
   # Install the nh command-line helper for NixOS.
   programs.nh.enable = true;
+  programs.nh.flake =
+    "${config.users.users.venkatesh.home}/nixos-config-hyprland";
 
   # Enable Fish as the login shell for the user.
   programs.fish.enable = true;
