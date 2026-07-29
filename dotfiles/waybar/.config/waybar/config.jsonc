@@ -47,7 +47,7 @@
     },
 
     "idle_inhibitor": {
-        "format": "<span rise='-1pt'>{icon}</span>",
+        "format": "<span rise='1pt'>{icon}</span>",
         "format-icons": {
             "activated": "",
             "deactivated": ""
@@ -90,7 +90,7 @@
     },
 
     "power-profiles-daemon": {
-        "format": "<span rise='-1pt'>{icon}</span>",
+        "format": "<span rise='1pt'>{icon}</span>",
         "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "tooltip": true,
         "format-icons": {
