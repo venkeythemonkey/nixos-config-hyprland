@@ -9,6 +9,7 @@ let
     "flameshot"
     "hypr"
     "kitty"
+    "noctalia"
     "rofi"
     "waybar"
   ];
