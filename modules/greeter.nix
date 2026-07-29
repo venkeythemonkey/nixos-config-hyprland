@@ -1,31 +1,11 @@
-{ pkgs, ... }:
-
-let
-  baseTheme = pkgs.catppuccin-sddm.override {
-    flavor = "mocha";
-    accent = "mauve";
-    font = "JetBrainsMono Nerd Font";
-    fontSize = "12";
-  };
-
-  theme = baseTheme.overrideAttrs (oldAttrs: {
-    patches = (oldAttrs.patches or [ ]) ++ [ ./sddm-clock-12h.patch ];
-  });
-in
 {
-  services.xserver = {
+  programs.noctalia-greeter = {
     enable = true;
-    excludePackages = [ pkgs.xterm ];
-  };
 
-  services.displayManager = {
-    defaultSession = "hyprland-uwsm";
-    sddm = {
-      enable = true;
-      extraPackages = [ theme ];
-      theme = "${theme}/share/sddm/themes/catppuccin-mocha-mauve";
+    settings = {
+      session.default = "Hyprland (uwsm-managed)";
+      user.default = "venkatesh";
+      output.scale = 1.0;
     };
   };
-
-  environment.systemPackages = [ theme ];
 }
