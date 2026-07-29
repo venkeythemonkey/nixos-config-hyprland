@@ -22,6 +22,7 @@
     hyprpolkitagent
     hyprshutdown
     kitty
+    pavucontrol
     rofi
     waybar
   ];
