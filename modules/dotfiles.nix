@@ -11,7 +11,6 @@ let
     "kitty"
     "noctalia"
     "rofi"
-    "waybar"
   ];
 in
 {
@@ -20,6 +19,14 @@ in
     if [ "''${USER:-}" = "venkatesh" ]; then
       ${pkgs.coreutils}/bin/mkdir -p \
         "${dotfilesTarget}/Pictures/Screenshots"
+
+      legacyWaybarConfig="${dotfilesTarget}/.config/waybar"
+      if [ -L "$legacyWaybarConfig" ] && \
+        [ "$(${pkgs.coreutils}/bin/realpath --canonicalize-missing "$legacyWaybarConfig")" = \
+          "${dotfilesDirectory}/waybar/.config/waybar" ]
+      then
+        ${pkgs.coreutils}/bin/rm -- "$legacyWaybarConfig"
+      fi
 
       if ${pkgs.stow}/bin/stow \
         --simulate \
