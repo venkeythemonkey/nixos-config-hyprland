@@ -1,0 +1,51 @@
+diff --git a/templates/Components/Clock.tera b/templates/Components/Clock.tera
+index 83226f3..ae65aa2 100644
+--- a/templates/Components/Clock.tera
++++ b/templates/Components/Clock.tera
+@@ -8,15 +8,42 @@ whiskers:
+ ---
+ import QtQuick 2.15
+-import SddmComponents 2.0
+-
++
+-Clock {
++Column {
+   id: time
+-  color: {{text.hex}}
++  property date dateTime: new Date()
++  property color color: {{text.hex}}
++  property alias timeFont: clockTime.font
++  property alias dateFont: clockDate.font
++
+   timeFont.family: config.Font
+   dateFont.family: config.Font
++
++  Timer {
++    interval: 100
++    running: true
++    repeat: true
++    onTriggered: time.dateTime = new Date()
++  }
++
++  Text {
++    id: clockTime
++    anchors.horizontalCenter: parent.horizontalCenter
++    color: time.color
++    text: Qt.formatTime(time.dateTime, "hh:mm AP")
++    font.pointSize: 72
++  }
++
++  Text {
++    id: clockDate
++    anchors.horizontalCenter: parent.horizontalCenter
++    color: time.color
++    text: Qt.formatDate(time.dateTime, Qt.DefaultLocaleLongDate)
++    font.pointSize: 24
++  }
++
+   anchors {
+     margins: 10
+     top: parent.top
+     right: parent.right
+   }
+ }

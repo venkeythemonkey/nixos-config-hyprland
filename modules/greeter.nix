@@ -1,12 +1,16 @@
 { pkgs, ... }:
 
 let
-  theme = pkgs.catppuccin-sddm.override {
+  baseTheme = pkgs.catppuccin-sddm.override {
     flavor = "mocha";
     accent = "mauve";
     font = "JetBrainsMono Nerd Font";
     fontSize = "12";
   };
+
+  theme = baseTheme.overrideAttrs (oldAttrs: {
+    patches = (oldAttrs.patches or [ ]) ++ [ ./sddm-clock-12h.patch ];
+  });
 in
 {
   services.xserver = {
