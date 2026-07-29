@@ -9,6 +9,11 @@
     withUWSM = true;
   };
 
+  programs.noctalia = {
+    enable = true;
+    recommendedServices.enable = true;
+  };
+
   programs.hyprlock.enable = true;
   services.hypridle.enable = true;
 
