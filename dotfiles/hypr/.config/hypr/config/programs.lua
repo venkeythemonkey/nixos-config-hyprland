@@ -4,4 +4,5 @@ return {
     -- menu           = "hyprlauncher",
     appLauncher    = "rofi -show drun",
     windowSwitcher = "rofi -show window",
+    screenshot     = "flameshot gui",
 }
