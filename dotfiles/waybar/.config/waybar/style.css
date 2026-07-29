@@ -58,6 +58,7 @@ button:hover {
 #custom-power {
     margin: 4px 2px;
     padding: 0 12px;
+    min-height: 28px;
     background-color: alpha(@mantle, 0.92);
     border: 1px solid alpha(@surface1, 0.72);
     border-radius: 12px;
@@ -65,7 +66,7 @@ button:hover {
 }
 
 #workspaces {
-    padding: 2px 5px;
+    padding: 0 5px;
 }
 
 #workspaces button {
