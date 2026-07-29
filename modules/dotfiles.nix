@@ -6,6 +6,7 @@ let
   dotfilesTarget = config.users.users.venkatesh.home;
   stowPackages = [
     "fish"
+    "flameshot"
     "hypr"
     "kitty"
     "rofi"
@@ -16,6 +17,9 @@ in
   # Validate and restow managed dotfiles during user activation.
   system.userActivationScripts.stowDotfiles.text = ''
     if [ "''${USER:-}" = "venkatesh" ]; then
+      ${pkgs.coreutils}/bin/mkdir -p \
+        "${dotfilesTarget}/Pictures/Screenshots"
+
       if ${pkgs.stow}/bin/stow \
         --simulate \
         --stow \
