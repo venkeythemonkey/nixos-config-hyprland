@@ -8,6 +8,7 @@ let
     "fish"
     "hypr"
     "kitty"
+    "rofi"
     "waybar"
   ];
 in
