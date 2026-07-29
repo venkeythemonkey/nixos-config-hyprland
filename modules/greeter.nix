@@ -9,7 +9,10 @@ let
   };
 in
 {
-  services.xserver.enable = true;
+  services.xserver = {
+    enable = true;
+    excludePackages = [ pkgs.xterm ];
+  };
 
   services.displayManager = {
     defaultSession = "hyprland-uwsm";
