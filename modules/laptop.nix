@@ -3,8 +3,6 @@
     enable = true;
     powerOnBoot = false;
   };
-  services.blueman.enable = true;
-
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";
     HandleLidSwitchExternalPower = "suspend";
