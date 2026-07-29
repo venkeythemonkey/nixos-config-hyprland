@@ -20,6 +20,7 @@
   environment.systemPackages = with pkgs; [
     brightnessctl
     flameshot
+    grim
     hyprpolkitagent
     hyprshutdown
     kitty
