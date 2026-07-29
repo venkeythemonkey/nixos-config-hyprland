@@ -10,6 +10,7 @@
     ../../modules/core.nix
     ../../modules/dotfiles.nix
     ../../modules/fonts.nix
+    ../../modules/greeter.nix
     ../../modules/hyprland.nix
     ../../modules/laptop.nix
     ../../modules/networking.nix
