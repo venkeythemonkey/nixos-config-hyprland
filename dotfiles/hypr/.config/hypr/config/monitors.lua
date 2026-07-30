@@ -31,6 +31,12 @@ local function tv_is_active()
     end)
 end
 
+local function physical_monitor_is_active()
+    return has_active_monitor(function(monitor)
+        return monitor.name ~= "FALLBACK"
+    end)
+end
+
 local function set_monitor_rule(output, disabled)
     hl.monitor({
         output   = output,
@@ -41,17 +47,12 @@ local function set_monitor_rule(output, disabled)
     })
 end
 
-local function apply_monitor_rules_now()
-    hl.exec_scheduled_prop_refresh_immediately()
-end
-
 local function set_laptop_disabled(disabled)
     if laptop_is_active() == (not disabled) then
         return
     end
 
     set_monitor_rule(laptop_output, disabled)
-    apply_monitor_rules_now()
 end
 
 local function cancel_pending_tv_activation()
@@ -87,6 +88,11 @@ local function schedule_tv_activation()
 end
 
 local function reconcile_monitor_profile()
+    if not physical_monitor_is_active() then
+        cancel_pending_tv_activation()
+        return
+    end
+
     if tv_is_active() then
         schedule_tv_activation()
     else
