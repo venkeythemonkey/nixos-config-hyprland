@@ -6,6 +6,8 @@
 local laptop_output = "eDP-1"
 local tv_description = "LG Electronics LG TV SSCR2 0x01010101"
 local tv_output = "desc:" .. tv_description
+local tv_activation_delay_ms = 5000
+local pending_tv_activation
 
 local function has_active_monitor(predicate)
     for _, monitor in ipairs(hl.get_monitors()) do
@@ -52,24 +54,43 @@ local function set_laptop_disabled(disabled)
     apply_monitor_rules_now()
 end
 
+local function cancel_pending_tv_activation()
+    if pending_tv_activation then
+        pending_tv_activation:set_enabled(false)
+        pending_tv_activation = nil
+    end
+end
+
 local function activate_tv_profile()
+    pending_tv_activation = nil
+
     if not tv_is_active() or not laptop_is_active() then
         return
     end
 
-    -- Keep a working output active before removing the laptop panel.
-    set_monitor_rule(tv_output, false)
-    apply_monitor_rules_now()
+    set_laptop_disabled(true)
+end
 
-    if tv_is_active() then
-        set_laptop_disabled(true)
+local function schedule_tv_activation()
+    if not tv_is_active() or not laptop_is_active() then
+        return
     end
+
+    if pending_tv_activation and pending_tv_activation:is_enabled() then
+        return
+    end
+
+    pending_tv_activation = hl.timer(activate_tv_profile, {
+        timeout = tv_activation_delay_ms,
+        type = "oneshot",
+    })
 end
 
 local function reconcile_monitor_profile()
     if tv_is_active() then
-        activate_tv_profile()
+        schedule_tv_activation()
     else
+        cancel_pending_tv_activation()
         set_laptop_disabled(false)
     end
 end
@@ -77,7 +98,7 @@ end
 -- Safe defaults for unknown outputs plus stable rules for this laptop and TV.
 set_monitor_rule("", false)
 set_monitor_rule(tv_output, false)
-set_monitor_rule(laptop_output, tv_is_active())
+set_monitor_rule(laptop_output, tv_is_active() and not laptop_is_active())
 
 hl.on("hyprland.start", reconcile_monitor_profile)
 hl.on("config.reloaded", reconcile_monitor_profile)
@@ -86,6 +107,7 @@ hl.on("monitor.layout_changed", reconcile_monitor_profile)
 
 hl.on("monitor.removed", function(monitor)
     if monitor.description == tv_description then
+        cancel_pending_tv_activation()
         set_laptop_disabled(false)
         return
     end
