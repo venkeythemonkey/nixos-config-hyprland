@@ -3,11 +3,15 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+local programs = require("config/programs")
+
 local laptop_output = "eDP-1"
 local tv_description = "LG Electronics LG TV SSCR2 0x01010101"
 local tv_output = "desc:" .. tv_description
 local tv_activation_delay_ms = 5000
+local noctalia_refresh_delay_ms = 1000
 local pending_tv_activation
+local pending_noctalia_refresh
 
 local function has_active_monitor(predicate)
     for _, monitor in ipairs(hl.get_monitors()) do
@@ -49,10 +53,30 @@ end
 
 local function set_laptop_disabled(disabled)
     if laptop_is_active() == (not disabled) then
-        return
+        return false
     end
 
     set_monitor_rule(laptop_output, disabled)
+    return true
+end
+
+local function cancel_pending_noctalia_refresh()
+    if pending_noctalia_refresh then
+        pending_noctalia_refresh:set_enabled(false)
+        pending_noctalia_refresh = nil
+    end
+end
+
+local function schedule_noctalia_bar_refresh()
+    cancel_pending_noctalia_refresh()
+
+    pending_noctalia_refresh = hl.timer(function()
+        pending_noctalia_refresh = nil
+        hl.exec_cmd(programs.noctaliaBarRefresh)
+    end, {
+        timeout = noctalia_refresh_delay_ms,
+        type = "oneshot",
+    })
 end
 
 local function cancel_pending_tv_activation()
@@ -69,7 +93,9 @@ local function activate_tv_profile()
         return
     end
 
-    set_laptop_disabled(true)
+    if set_laptop_disabled(true) then
+        schedule_noctalia_bar_refresh()
+    end
 end
 
 local function schedule_tv_activation()
@@ -90,6 +116,7 @@ end
 local function reconcile_monitor_profile()
     if not physical_monitor_is_active() then
         cancel_pending_tv_activation()
+        cancel_pending_noctalia_refresh()
         return
     end
 
@@ -97,7 +124,9 @@ local function reconcile_monitor_profile()
         schedule_tv_activation()
     else
         cancel_pending_tv_activation()
-        set_laptop_disabled(false)
+        if set_laptop_disabled(false) then
+            schedule_noctalia_bar_refresh()
+        end
     end
 end
 
@@ -114,7 +143,9 @@ hl.on("monitor.layout_changed", reconcile_monitor_profile)
 hl.on("monitor.removed", function(monitor)
     if monitor.description == tv_description then
         cancel_pending_tv_activation()
-        set_laptop_disabled(false)
+        if set_laptop_disabled(false) then
+            schedule_noctalia_bar_refresh()
+        end
         return
     end
 
