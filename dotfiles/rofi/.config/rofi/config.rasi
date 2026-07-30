@@ -1,6 +1,0 @@
-configuration {
-    font: "JetBrainsMono Nerd Font Bold 14";
-    show-icons: true;
-}
-
-@theme "catppuccin-default"

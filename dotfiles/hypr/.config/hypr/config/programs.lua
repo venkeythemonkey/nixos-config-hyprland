@@ -2,8 +2,8 @@ return {
     terminal       = "kitty",
     fileManager    = "dolphin",
     -- menu           = "hyprlauncher",
-    appLauncher    = "rofi -show drun",
-    windowSwitcher = "rofi -show window",
+    appLauncher    = "noctalia msg panel-toggle launcher",
+    windowSwitcher = "noctalia msg window-switcher",
     screenshot     = "flameshot gui",
     noctaliaBarRefresh = "noctalia msg bar-hide && noctalia msg bar-show",
 }

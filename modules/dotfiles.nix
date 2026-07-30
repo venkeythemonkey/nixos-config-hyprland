@@ -10,7 +10,6 @@ let
     "hypr"
     "kitty"
     "noctalia"
-    "rofi"
   ];
 in
 {
@@ -26,6 +25,14 @@ in
           "${dotfilesDirectory}/waybar/.config/waybar" ]
       then
         ${pkgs.coreutils}/bin/rm -- "$legacyWaybarConfig"
+      fi
+
+      legacyRofiConfig="${dotfilesTarget}/.config/rofi"
+      if [ -L "$legacyRofiConfig" ] && \
+        [ "$(${pkgs.coreutils}/bin/realpath --canonicalize-missing "$legacyRofiConfig")" = \
+          "${dotfilesDirectory}/rofi/.config/rofi" ]
+      then
+        ${pkgs.coreutils}/bin/rm -- "$legacyRofiConfig"
       fi
 
       if ${pkgs.stow}/bin/stow \

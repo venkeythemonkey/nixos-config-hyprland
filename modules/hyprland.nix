@@ -32,6 +32,5 @@
     hyprpolkitagent
     hyprshutdown
     kitty
-    rofi
   ];
 }
