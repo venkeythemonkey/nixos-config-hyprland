@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    hyprland.url = "github:hyprwm/Hyprland/36b2e0cfe0c6094dbc47bd42a437431315bb3087";
+    hyprland.url = "github:hyprwm/Hyprland/5c9377c15f85c50648f35ca5a213754f95b93ca0";
     noctalia.url = "github:noctalia-dev/noctalia/e251ca0b34e2ecc12a61fb19d60fa2958598dc55";
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter/d6275cbcb5b9acae2348bed16e358aa6c2cf8188";
